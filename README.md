@@ -13,6 +13,7 @@ Full-Stack Software Engineer and researcher based in São Paulo, Brazil. This re
 - **Nosana DePIN GPU Inference Benchmark & Schema-Validated JSON Job Builder:** [`nosana-gpu-job-simulator.html`](https://royalmmac.github.io/bounty-artifacts/nosana-gpu-job-simulator.html) • [1080p Demo Video](https://x.com/Royalmmac/status/2125495228308328733)
 - **SSR.FUN Onchain Barbell Stress-Tester & Mainnet Bug Patch Diagnostics:** [`ssrfun-barbell-simulator.html`](https://royalmmac.github.io/bounty-artifacts/ssrfun-barbell-simulator.html) • [1080p Demo Video](https://x.com/Royalmmac/status/2125497694106091547)
 - **FreelanceSplitBot — Swap.io `x402` Wire Inspector & Agent Unit Economics:** [`freelance-split-bot-demo.html`](https://royalmmac.github.io/bounty-artifacts/freelance-split-bot-demo.html)
+- **Aqevu 1-Minute UTC Price-Level Board & Non-Custodial `Ask your AI` Inspector:** [`aqevu-1min-level-simulator.html`](https://royalmmac.github.io/bounty-artifacts/aqevu-1min-level-simulator.html)
 
 ---
 
@@ -28,3 +29,4 @@ Full-Stack Software Engineer and researcher based in São Paulo, Brazil. This re
 | **06** | **Anna AI Messenger** (`Causis Research`) | [`anna-ai-messenger-visual-and-thread.md`](./anna-ai-messenger-visual-and-thread.md) | [`anna_ai_architecture_infographic.png`](./anna_ai_architecture_infographic.png) | [6-Part X Thread](https://x.com/Royalmmac/status/2121291907410051134) |
 | **07** | **KriptoK & KriptoK League** (`Self-Custody Perps & Stocks`) | [`kriptok-self-custody-perps-and-league.md`](./kriptok-self-custody-perps-and-league.md) | [`kriptok_league_and_platform_infographic.png`](./kriptok_league_and_platform_infographic.png) | [5-Part X Thread](https://x.com/Royalmmac/status/2121296394946486571) |
 | **08** | **Superteam Ukraine x Dev3pack** (`Student Builder Pipeline`) | [`superteam-ukraine-dev3pack-student-opportunities.md`](./superteam-ukraine-dev3pack-student-opportunities.md) | [`superteam_ukraine_dev3pack_students_infographic.svg`](./superteam_ukraine_dev3pack_students_infographic.svg) | `@SuperteamUKR` • `@dev3pack` |
+| **09** | **Aqevu 1-Minute Predictions** (`Price Levels & Ask-Your-AI on Solana`) | [`aqevu-1min-predictions-and-ai-guide.md`](./aqevu-1min-predictions-and-ai-guide.md) | [Live Level & AI Inspector](https://royalmmac.github.io/bounty-artifacts/aqevu-1min-level-simulator.html) • [`aqevu_1min_prediction_architecture.svg`](./aqevu_1min_prediction_architecture.svg) | [`@aqevu1`](https://x.com/aqevu1) • [`aqevu.xyz`](https://aqevu.xyz) |
