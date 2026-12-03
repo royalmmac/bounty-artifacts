@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif">
+  <rect width="1920" height="1080" fill="#0b0c0e" />
+
+  <!-- Top Header -->
+  <line x1="72" y1="118" x2="1848" y2="118" stroke="#262a33" stroke-width="1.5" />
+  <text x="72" y="64" fill="#eceef2" font-size="30" font-weight="700" letter-spacing="-0.5">Aqevu Architecture: 1-Minute UTC Price-Level Contracts &amp; Non-Custodial Ask-Your-AI Flow</text>
+  <text x="72" y="96" fill="#9ca3af" font-size="17">Discrete price levels (Reaches vs. Doesn't reach) · Hyperliquid live price feed · USDC settlement on Solana with network fees paid by Aqevu</text>
+  <text x="1848" y="64" fill="#38bdf8" font-size="15" font-family="ui-monospace, Consolas, monospace" text-anchor="end">AQEVU.XYZ · @AQEVU1</text>
+  <text x="1848" y="94" fill="#6b7280" font-size="14" text-anchor="end">Research Diagram by @Royalmmac · Promotional Entry</text>
+
+  <!-- SECTION 1: 60-SECOND UTC ROUND TIMELINE -->
+  <rect x="72" y="146" width="1776" height="196" rx="8" fill="#121418" stroke="#262a33" stroke-width="1.5" />
+  <text x="104" y="182" fill="#eceef2" font-size="19" font-weight="700">1. Every Round Is One UTC Minute (60 Seconds) — Only the Closing Price at Second 60 Decides</text>
+  <text x="1816" y="182" fill="#9ca3af" font-size="14" font-family="ui-monospace, Consolas, monospace" text-anchor="end">Coins: BTC · SOL · FARTCOIN · PNUT · MOODENG</text>
+
+  <!-- Timeline Segments -->
+  <rect x="104" y="206" width="580" height="68" rx="6" fill="#171a20" stroke="#38bdf8" stroke-width="1.5" />
+  <text x="124" y="234" fill="#38bdf8" font-size="15" font-weight="700" font-family="ui-monospace, Consolas, monospace">00s – 20s · BOARD OPEN + AI LINKS ACTIVE</text>
+  <text x="124" y="258" fill="#eceef2" font-size="14">Buy contracts manually or open prefilled Ask-Your-AI links (&gt;=20s before close).</text>
+
+  <rect x="702" y="206" width="540" height="68" rx="6" fill="#171a20" stroke="#3a404d" stroke-width="1.5" />
+  <text x="722" y="234" fill="#eceef2" font-size="15" font-weight="700" font-family="ui-monospace, Consolas, monospace">21s – 40s · MANUAL OPEN · AI CUTOFF (&lt;20s)</text>
+  <text x="722" y="258" fill="#9ca3af" font-size="14">Manual board open until 40s; AI withholds links so you never rush a stale click.</text>
+
+  <rect x="1260" y="206" width="556" height="68" rx="6" fill="#171a20" stroke="#262a33" stroke-width="1.5" />
+  <text x="1280" y="234" fill="#9ca3af" font-size="15" font-weight="700" font-family="ui-monospace, Consolas, monospace">41s – 60s · LOCKED -&gt; SECOND-60 SETTLEMENT</text>
+  <text x="1280" y="258" fill="#9ca3af" font-size="14">New predictions off at 40s. Hyperliquid close at 60s writes outcome on Solana.</text>
+
+  <text x="104" y="314" fill="#9ca3af" font-size="14.5">Contract Payout Math: 1 contract pays $1.00 USDC if its side is right, $0.00 if wrong · Prices quoted in cents (5¢–95¢, 0.1¢ steps outside) · $0 buy fee, 5% fee on profit only.</text>
+
+  <!-- SECTION 2 (LEFT): PRICE LEVELS, NOT UP-OR-DOWN -->
+  <rect x="72" y="368" width="872" height="588" rx="8" fill="#121418" stroke="#262a33" stroke-width="1.5" />
+  <text x="104" y="408" fill="#eceef2" font-size="19" font-weight="700">2. Discrete Price Levels — Not an Up-or-Down Guess</text>
+  <text x="104" y="434" fill="#9ca3af" font-size="14.5">You choose both a specific price level and a side: Reaches (goes past it) or Doesn't reach (stays short).</text>
+
+  <!-- Sample SOL Board Table -->
+  <rect x="104" y="458" width="808" height="316" rx="6" fill="#171a20" stroke="#262a33" stroke-width="1" />
+  <text x="128" y="490" fill="#6b7280" font-size="13" font-weight="700" font-family="ui-monospace, Consolas, monospace">SOL / USD BOARD (STEP 0.01 · SPOT 73.1750)</text>
+  <text x="456" y="490" fill="#6b7280" font-size="13" font-weight="700" font-family="ui-monospace, Consolas, monospace">REACHES</text>
+  <text x="676" y="490" fill="#6b7280" font-size="13" font-weight="700" font-family="ui-monospace, Consolas, monospace">DOESN'T REACH</text>
+  <line x1="120" y1="504" x2="896" y2="504" stroke="#262a33" stroke-width="1" />
+
+  <!-- Row 1 -->
+  <text x="128" y="536" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">↑ 73.1950</text>
+  <text x="456" y="536" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">15¢  (×6.67)</text>
+  <text x="676" y="536" fill="#9ca3af" font-size="15" font-family="ui-monospace, Consolas, monospace">97.1¢ (×1.03)</text>
+  <line x1="120" y1="552" x2="896" y2="552" stroke="#262a33" stroke-width="1" />
+
+  <!-- Row 2 (Highlighted selection) -->
+  <rect x="120" y="558" width="776" height="44" rx="4" fill="#132330" stroke="#38bdf8" stroke-width="1" />
+  <text x="128" y="586" fill="#38bdf8" font-size="15" font-weight="700" font-family="ui-monospace, Consolas, monospace">↑ 73.1850  [SELECTED]</text>
+  <text x="456" y="586" fill="#38bdf8" font-size="15" font-weight="700" font-family="ui-monospace, Consolas, monospace">24¢  (×4.17)</text>
+  <text x="676" y="586" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">88¢   (×1.14)</text>
+
+  <!-- Row 3 -->
+  <text x="128" y="634" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">↑ 73.1750  (Round Start)</text>
+  <text x="456" y="634" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">35¢  (×2.86)</text>
+  <text x="676" y="634" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">75¢   (×1.33)</text>
+  <line x1="120" y1="650" x2="896" y2="650" stroke="#262a33" stroke-width="1" />
+
+  <!-- Row 4 -->
+  <text x="128" y="682" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">↓ 73.1650</text>
+  <text x="456" y="682" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">28¢  (×3.57)</text>
+  <text x="676" y="682" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">83¢   (×1.20)</text>
+  <line x1="120" y1="698" x2="896" y2="698" stroke="#262a33" stroke-width="1" />
+
+  <!-- Row 5 -->
+  <text x="128" y="732" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">↓ 73.1550</text>
+  <text x="456" y="732" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">19¢  (×5.26)</text>
+  <text x="676" y="732" fill="#eceef2" font-size="15" font-family="ui-monospace, Consolas, monospace">94¢   (×1.06)</text>
+
+  <!-- Wallet & Guardrails Box -->
+  <rect x="104" y="794" width="808" height="136" rx="6" fill="#171a20" stroke="#262a33" stroke-width="1" />
+  <text x="128" y="826" fill="#eceef2" font-size="15" font-weight="700">Solana Settlement, Wallets &amp; Test Launch Guardrails</text>
+  <text x="128" y="854" fill="#9ca3af" font-size="14">• Self-custody wallets: Phantom, Solflare, or MetaMask using USDC on Solana.</text>
+  <text x="128" y="880" fill="#9ca3af" font-size="14">• Zero SOL required: Aqevu pays Solana network fees on board predictions and claims.</text>
+  <text x="128" y="906" fill="#9ca3af" font-size="14">• Risk &amp; limits (18+): Up to $10/purchase, $10/round per coin, $100/session key. You can lose 100% of contract cost.</text>
+
+  <!-- SECTION 3 (RIGHT): ASK YOUR AI NON-CUSTODIAL PIPELINE -->
+  <rect x="976" y="368" width="872" height="588" rx="8" fill="#121418" stroke="#262a33" stroke-width="1.5" />
+  <text x="1008" y="408" fill="#eceef2" font-size="19" font-weight="700">3. Ask Your AI — Live Board Reader &amp; Non-Custodial Link Handoff</text>
+  <text x="1008" y="434" fill="#9ca3af" font-size="14.5">Your AI reads live market data and explains its reasoning; you confirm every purchase in your own wallet.</text>
+
+  <!-- Step Box A -->
+  <rect x="1008" y="458" width="808" height="104" rx="6" fill="#171a20" stroke="#262a33" stroke-width="1" />
+  <text x="1032" y="488" fill="#38bdf8" font-size="14" font-weight="700" font-family="ui-monospace, Consolas, monospace">STEP A · COPY PROMPT FROM AQEVU.XYZ INTO CHATGPT OR CLAUDE</text>
+  <text x="1032" y="514" fill="#eceef2" font-size="14">Assistant fetches plain-HTML / Markdown feed at https://aqevu.xyz/ai?t=&lt;unix&gt; (rebuilt every 1s, zero login).</text>
+  <text x="1032" y="540" fill="#9ca3af" font-size="13.5">Includes fresh cache-busting copies (&amp;r=1, &amp;r=2, &amp;r=3) so follow-up checks never read stale prices (&gt;10s old).</text>
+
+  <!-- Arrow Down -->
+  <line x1="1412" y1="562" x2="1412" y2="586" stroke="#38bdf8" stroke-width="2" />
+  <polygon points="1406,582 1418,582 1412,592" fill="#38bdf8" />
+
+  <!-- Step Box B -->
+  <rect x="1008" y="594" width="808" height="148" rx="6" fill="#171a20" stroke="#38bdf8" stroke-width="1.2" />
+  <text x="1032" y="624" fill="#38bdf8" font-size="14" font-weight="700" font-family="ui-monospace, Consolas, monospace">STEP B · AI EVALUATES LEVELS, RISKS &amp; WRITES A PREFILLED LINK</text>
+  <text x="1032" y="650" fill="#eceef2" font-size="14">States live cent price, $1.00 payout multiple, full-loss risk, and outputs 1 single-round URL:</text>
+  <rect x="1032" y="664" width="760" height="36" rx="4" fill="#08090b" stroke="#262a33" stroke-width="1" />
+  <text x="1046" y="687" fill="#38bdf8" font-size="13" font-family="ui-monospace, Consolas, monospace">https://aqevu.xyz/?asset=SOL&amp;level=73.1850&amp;dir=up&amp;side=reaches&amp;n=1&amp;max=24&amp;q=1796111330&amp;src=ai</text>
+  <text x="1032" y="724" fill="#9ca3af" font-size="13.5">n=1 contract cap · max=24¢ slippage guard (Buy waits if live price &gt; 24¢) · expires when round closes at 40s.</text>
+
+  <!-- Arrow Down -->
+  <line x1="1412" y1="742" x2="1412" y2="766" stroke="#38bdf8" stroke-width="2" />
+  <polygon points="1406,762 1418,762 1412,772" fill="#38bdf8" />
+
+  <!-- Step Box C -->
+  <rect x="1008" y="774" width="808" height="156" rx="6" fill="#171a20" stroke="#262a33" stroke-width="1" />
+  <text x="1032" y="804" fill="#eceef2" font-size="14" font-weight="700" font-family="ui-monospace, Consolas, monospace">STEP C · STRICT SECURITY BOUNDARY — YOU CONFIRM IN YOUR OWN WALLET</text>
+  <text x="1032" y="832" fill="#eceef2" font-size="14">• Opening the link NEVER executes a purchase. It only highlights the level and side on the live board.</text>
+  <text x="1032" y="858" fill="#eceef2" font-size="14">• The AI never asks for seed phrases, private keys, or session keys, and never touches your USDC.</text>
+  <text x="1032" y="884" fill="#9ca3af" font-size="14">• You verify the live price on aqevu.xyz and tap Buy (or skip) yourself.</text>
+  <text x="1032" y="910" fill="#38bdf8" font-size="13.5" font-family="ui-monospace, Consolas, monospace">Try live boards: https://aqevu.xyz · Docs: https://aqevu.xyz/docs · AI Feed: https://aqevu.xyz/ai</text>
+
+  <!-- Bottom Footer -->
+  <line x1="72" y1="984" x2="1848" y2="984" stroke="#262a33" stroke-width="1" />
+  <text x="72" y="1018" fill="#6b7280" font-size="14">Source verification: https://aqevu.xyz · https://aqevu.xyz/docs · https://aqevu.xyz/ai (AQEVU-SHORT v1 specification)</text>
+  <text x="1848" y="1018" fill="#9ca3af" font-size="14" text-anchor="end">Interactive Simulator: royalmmac.github.io/bounty-artifacts/aqevu-1min-level-simulator.html</text>
+</svg>
