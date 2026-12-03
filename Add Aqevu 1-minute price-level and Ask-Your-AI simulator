@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aqevu 1-Minute Level Contract &amp; Ask-Your-AI Deep-Link Inspector</title>
+  <meta name="description" content="Interactive simulator for Aqevu 1-minute UTC crypto price-level boards (Reaches vs. Doesn't reach), 5% winner-only fee math, and non-custodial Ask-Your-AI prefilled links on Solana." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://royalmmac.github.io/bounty-artifacts/aqevu-1min-level-simulator.html" />
+  <meta property="og:title" content="Aqevu 1-Minute Price-Level Board &amp; Ask-Your-AI Inspector" />
+  <meta property="og:description" content="Explore 60-second UTC rounds across BTC, SOL, FARTCOIN, PNUT &amp; MOODENG, model $1 USDC level contracts, and inspect non-custodial Ask-Your-AI links." />
+  <meta property="og:image" content="https://royalmmac.github.io/bounty-artifacts/og-aqevu-simulator.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aqevu 1-Minute Level &amp; Ask-Your-AI Inspector (@Royalmmac)" />
+  <meta name="twitter:description" content="Interactive 60-second UTC round clock, Reaches / Doesn't reach contract calculator, and non-custodial AI link builder." />
+  <meta name="twitter:image" content="https://royalmmac.github.io/bounty-artifacts/og-aqevu-simulator.png" />
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --panel: #121418;
+      --card: #171a20;
+      --border: #262a33;
+      --border-strong: #3a404d;
+      --text: #eceef2;
+      --secondary: #9ca3af;
+      --muted: #6b7280;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 28px 18px 56px;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .topbar a { color: var(--secondary); text-decoration: none; }
+    .topbar a:hover { color: var(--text); text-decoration: underline; }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .subtitle {
+      color: var(--secondary);
+      font-size: 14.5px;
+      max-width: 920px;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 940px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    .tag {
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .asset-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .asset-btn {
+      background: var(--card);
+      color: var(--secondary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+    .asset-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .asset-btn.active {
+      color: var(--text);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .clock-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .clock-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .clock-phase {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 6px 0 8px;
+    }
+    .clock-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .clock-note {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--secondary);
+    }
+    .meta-strip {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--secondary);
+      margin-bottom: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    table.board {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    table.board th {
+      text-align: left;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    table.board td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .lvl-cell { color: var(--text); font-weight: 600; }
+    .side-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 6px 9px;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .side-btn:hover:not(:disabled) { border-color: var(--border-strong); }
+    .side-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .side-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .mult { color: var(--secondary); font-size: 11.5px; }
+    .unoffered {
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 9px;
+      display: inline-block;
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--secondary);
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--secondary);
+      margin-top: 3px;
+    }
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .action-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .action-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .action-btn.primary {
+      background: var(--text);
+      color: #0b0c0e;
+      border-color: var(--text);
+    }
+    .action-btn.primary:hover { opacity: 0.9; color: #0b0c0e; }
+    pre.codebox {
+      background: #08090b;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text);
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-bottom: 14px;
+    }
+    .rules-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 12.5px;
+      color: var(--secondary);
+    }
+    .rules-list li { margin-bottom: 7px; }
+    .rules-list strong { color: var(--text); }
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--secondary); text-decoration: none; }
+    footer a:hover { color: var(--text); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div>Aqevu Protocol Research / 1-Minute UTC Price-Level &amp; Non-Custodial AI Link Model</div>
+      <div>
+        Author: <a href="https://x.com/Royalmmac" target="_blank" rel="noopener noreferrer">Marco Aurélio Sugamele (@Royalmmac)</a>
+        &nbsp;&middot;&nbsp;
+        Promotional entry for the <a href="https://x.com/aqevu1" target="_blank" rel="noopener noreferrer">@aqevu1</a> Superteam Challenge
+      </div>
+    </div>
+
+    <h1>Aqevu 1-Minute Price-Level Board &amp; Ask-Your-AI Inspector</h1>
+    <p class="subtitle">
+      Interactive protocol model built from live <code>aqevu.xyz/ai</code> (<code>AQEVU-SHORT v1</code>) telemetry. Explore how 60-second UTC rounds price discrete <strong>Reaches</strong> and <strong>Doesn't reach</strong> contracts in cents on Solana (<code>USDC</code>, zero <code>SOL</code> needed for network fees), and inspect how <strong>Ask your AI</strong> generates non-custodial prefilled links that you confirm in your own wallet.
+    </p>
+
+    <div class="grid">
+      <!-- LEFT PANEL: LIVE 1-MINUTE BOARD & ROUND CLOCK -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">1. 60-Second UTC Round Clock &amp; Price-Level Board</div>
+          <span class="tag" id="snapshotBadge">Snapshot 1796111330 · Round #29935188</span>
+        </div>
+
+        <div class="asset-tabs" id="assetTabs">
+          <button type="button" class="asset-btn active" data-asset="SOL">SOL</button>
+          <button type="button" class="asset-btn" data-asset="BTC">BTC</button>
+          <button type="button" class="asset-btn" data-asset="FARTCOIN">FARTCOIN</button>
+          <button type="button" class="asset-btn" data-asset="PNUT">PNUT</button>
+          <button type="button" class="asset-btn" data-asset="MOODENG">MOODENG</button>
+        </div>
+
+        <div class="clock-box">
+          <div class="clock-top">
+            <span>UTC Minute Clock: <strong id="secLabel">Second 14 of 60</strong></span>
+            <span class="clock-phase" id="phaseBadge">0–20s: BOARD OPEN · AI LINK ACTIVE</span>
+          </div>
+          <input type="range" id="roundSecond" min="0" max="60" step="1" value="14" />
+          <div class="clock-scale">
+            <span>0s (Round Start)</span>
+            <span>20s (AI Link Cutoff)</span>
+            <span>40s (Predictions Close)</span>
+            <span>60s (Close Decides)</span>
+          </div>
+          <div class="clock-note" id="clockExplanation">26s left before predictions close at second 40. Both manual purchases and Ask-Your-AI prefilled links are active.</div>
+        </div>
+
+        <div class="meta-strip">
+          <span id="spotMeta">Live Price: $73.1750 (Hyperliquid)</span>
+          <span id="stepMeta">Start: $73.1750 · Level Step: 0.01</span>
+        </div>
+
+        <table class="board" aria-label="Aqevu price levels">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Price Level</th>
+              <th style="width: 36%;">Reaches (Past Level)</th>
+              <th style="width: 36%;">Doesn't Reach (Short)</th>
+            </tr>
+          </thead>
+          <tbody id="boardBody">
+            <!-- Rendered deterministically on load and interaction -->
+          </tbody>
+        </table>
+
+        <div style="font-size: 12px; color: var(--muted);">
+          Arrow key: <code>↑</code> means Reaches points above current price; <code>↓</code> means Reaches points below current price. Only the closing price at second 60 counts. A close exactly on the level goes to the side toward the round's start price.
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: CONTRACT PAYOUT & NON-CUSTODIAL ASK-YOUR-AI INSPECTOR -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">2. Contract Settlement &amp; Ask-Your-AI Prefilled Link</div>
+          <span class="tag">USDC on Solana · 0 SOL Gas</span>
+        </div>
+
+        <div class="controls-row">
+          <div class="field">
+            <label for="contractQty">Manual Board Quantity (1–10 contracts, max $10)</label>
+            <input type="number" id="contractQty" min="1" max="10" step="1" value="5" />
+          </div>
+          <div class="field">
+            <label for="walletPref">Preferred Wallet Parameter (<code>w=</code>)</label>
+            <select id="walletPref">
+              <option value="phantom" selected>Phantom (phantom)</option>
+              <option value="solflare">Solflare (solflare)</option>
+              <option value="metamask">MetaMask Solana (metamask)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Selected Contract Cost</div>
+            <div class="kpi-val" id="costVal">$1.20 USDC</div>
+            <div class="kpi-sub" id="costSub">5 contracts × 24¢ ($0.00 purchase fee)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Net Payout If Side Is Right</div>
+            <div class="kpi-val" id="winVal">$4.81 USDC</div>
+            <div class="kpi-sub" id="winSub">$5.00 gross ($1/contract) − $0.19 (5% profit fee)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Payout If Side Is Wrong</div>
+            <div class="kpi-val" id="loseVal">$0.00 USDC</div>
+            <div class="kpi-sub" id="loseSub">Max loss: -$1.20 USDC (100% of cost · $0 fee)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Test Launch Guardrails</div>
+            <div class="kpi-val" id="limitVal">$10 / round</div>
+            <div class="kpi-sub" id="limitSub">$10 max per purchase · $100 max session key</div>
+          </div>
+        </div>
+
+        <div class="code-header">
+          <span style="font-size: 12.5px; font-weight: 600; color: var(--text);">Generated <code>Ask your AI</code> Prefilled URL (<code>n=1</code> per link)</span>
+          <div class="btn-row">
+            <button type="button" class="action-btn" id="copyLinkBtn">Copy Prefilled URL</button>
+            <button type="button" class="action-btn" id="copyPromptBtn">Copy Ask-AI Prompt</button>
+            <a class="action-btn primary" id="openAqevuBtn" href="https://aqevu.xyz/?asset=SOL" target="_blank" rel="noopener noreferrer">Open aqevu.xyz</a>
+          </div>
+        </div>
+
+        <pre class="codebox" id="aiUrlBox">https://aqevu.xyz/?asset=SOL&amp;level=73.1850&amp;dir=up&amp;side=reaches&amp;n=1&amp;max=24&amp;q=1796111330&amp;src=ai&amp;w=phantom</pre>
+
+        <ul class="rules-list">
+          <li><strong>Non-custodial by design:</strong> Opening an <code>Ask your AI</code> link never buys anything and never grants wallet access. You inspect the live board and confirm in your own wallet.</li>
+          <li><strong>Slippage cap (<code>max</code>):</strong> Sets the maximum cents per contract you accept. If the live price rises above <code>max</code>, the <code>Buy</code> button waits rather than filling higher.</li>
+          <li><strong>Single-round &amp; 1-contract scope:</strong> Every AI link enforces <code>n=1</code> and binds to snapshot <code>q</code>. Once predictions close at second 40, the link expires and never carries into the next round.</li>
+          <li><strong>Risk notice (18+):</strong> Aqevu uses real <code>USDC</code> on Solana and you can lose the entire cost of the contracts you purchase. Nothing is guaranteed.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>
+      <div>Built by Marco Aurélio Sugamele (<a href="https://x.com/Royalmmac" target="_blank" rel="noopener noreferrer">@Royalmmac</a>) &middot; Verified against <a href="https://aqevu.xyz/docs" target="_blank" rel="noopener noreferrer">aqevu.xyz/docs</a> &amp; <a href="https://aqevu.xyz/ai" target="_blank" rel="noopener noreferrer">aqevu.xyz/ai</a></div>
+      <div>
+        <a href="https://aqevu.xyz" target="_blank" rel="noopener noreferrer">Try Aqevu</a> &nbsp;&middot;&nbsp;
+        <a href="https://x.com/aqevu1" target="_blank" rel="noopener noreferrer">@aqevu1 on X</a> &nbsp;&middot;&nbsp;
+        <a href="https://github.com/royalmmac/bounty-artifacts/blob/main/aqevu-1min-predictions-and-ai-guide.md" target="_blank" rel="noopener noreferrer">Technical Guide</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const SNAPSHOT_ID = 1796111330;
+    const BOARDS = {
+      SOL: {
+        price: "73.1750",
+        start: "73.1750",
+        step: "0.01",
+        levels: [
+          { level: "73.2050", dir: "up", arrow: "↑", reaches: 10, not: null },
+          { level: "73.1950", dir: "up", arrow: "↑", reaches: 15, not: 97.1 },
+          { level: "73.1850", dir: "up", arrow: "↑", reaches: 24, not: 88 },
+          { level: "73.1750", dir: "up", arrow: "↑", reaches: 35, not: 75 },
+          { level: "73.1650", dir: "down", arrow: "↓", reaches: 28, not: 83 },
+          { level: "73.1550", dir: "down", arrow: "↓", reaches: 19, not: 94 }
+        ],
+        defaultIdx: 2,
+        defaultSide: "reaches"
+      },
+      BTC: {
+        price: "60,641.9",
+        start: "60,621.9",
+        step: "10",
+        levels: [
+          { level: "60661.9", label: "60,651.9", dir: "up", arrow: "↑", reaches: 5, not: null },
+          { level: "60651.9", label: "60,651.9", dir: "up", arrow: "↑", reaches: 12, not: null },
+          { level: "60641.9", label: "60,641.9", dir: "up", arrow: "↑", reaches: 44, not: 66 },
+          { level: "60631.9", label: "60,631.9", dir: "down", arrow: "↓", reaches: 14, not: 99.2 },
+          { level: "60621.9", label: "60,621.9", dir: "down", arrow: "↓", reaches: 5, not: null }
+        ],
+        defaultIdx: 2,
+        defaultSide: "reaches"
+      },
+      FARTCOIN: {
+        price: "0.08532",
+        start: "0.08533",
+        step: "0.00002",
+        levels: [
+          { level: "0.08539", dir: "up", arrow: "↑", reaches: 14, not: null },
+          { level: "0.08537", dir: "up", arrow: "↑", reaches: 21, not: null },
+          { level: "0.08535", dir: "up", arrow: "↑", reaches: 30, not: null },
+          { level: "0.08533", dir: "up", arrow: "↑", reaches: 41, not: null },
+          { level: "0.08531", dir: "down", arrow: "↓", reaches: 41, not: null },
+          { level: "0.08529", dir: "down", arrow: "↓", reaches: 30, not: null }
+        ],
+        defaultIdx: 2,
+        defaultSide: "reaches"
+      },
+      PNUT: {
+        price: "0.02815",
+        start: "0.02815",
+        step: "0.00001",
+        levels: [
+          { level: "0.02818", dir: "up", arrow: "↑", reaches: 8, not: null },
+          { level: "0.02817", dir: "up", arrow: "↑", reaches: 12, not: null },
+          { level: "0.02816", dir: "up", arrow: "↑", reaches: 20, not: null },
+          { level: "0.02815", dir: "up", arrow: "↑", reaches: 30, not: null },
+          { level: "0.02814", dir: "down", arrow: "↓", reaches: 20, not: null },
+          { level: "0.02813", dir: "down", arrow: "↓", reaches: 12, not: null }
+        ],
+        defaultIdx: 2,
+        defaultSide: "reaches"
+      },
+      MOODENG: {
+        price: "0.029628",
+        start: "0.029614",
+        step: "0.000006",
+        levels: [
+          { level: "0.029650", dir: "up", arrow: "↑", reaches: 13, not: null },
+          { level: "0.029644", dir: "up", arrow: "↑", reaches: 19, not: null },
+          { level: "0.029638", dir: "up", arrow: "↑", reaches: 27, not: null },
+          { level: "0.029632", dir: "up", arrow: "↑", reaches: 37, not: null },
+          { level: "0.029626", dir: "down", arrow: "↓", reaches: 43, not: null },
+          { level: "0.029620", dir: "down", arrow: "↓", reaches: 32, not: null }
+        ],
+        defaultIdx: 2,
+        defaultSide: "reaches"
+      }
+    };
+
+    let currentAsset = "SOL";
+    let selectedIdx = BOARDS.SOL.defaultIdx;
+    let selectedSide = BOARDS.SOL.defaultSide;
+
+    const secSlider = document.getElementById("roundSecond");
+    const secLabel = document.getElementById("secLabel");
+    const phaseBadge = document.getElementById("phaseBadge");
+    const clockExplanation = document.getElementById("clockExplanation");
+    const spotMeta = document.getElementById("spotMeta");
+    const stepMeta = document.getElementById("stepMeta");
+    const boardBody = document.getElementById("boardBody");
+    const contractQtyInput = document.getElementById("contractQty");
+    const walletPrefSelect = document.getElementById("walletPref");
+    const costVal = document.getElementById("costVal");
+    const costSub = document.getElementById("costSub");
+    const winVal = document.getElementById("winVal");
+    const winSub = document.getElementById("winSub");
+    const loseVal = document.getElementById("loseVal");
+    const loseSub = document.getElementById("loseSub");
+    const aiUrlBox = document.getElementById("aiUrlBox");
+    const openAqevuBtn = document.getElementById("openAqevuBtn");
+
+    function formatCents(c) {
+      return Number.isInteger(c) ? c + "¢" : c.toFixed(1) + "¢";
+    }
+
+    function renderAll() {
+      const sec = Number(secSlider.value);
+      const boardClosed = sec > 40;
+      const secsToClose = Math.max(0, 40 - sec);
+      const aiSuppressLink = secsToClose < 20;
+
+      secLabel.textContent = "Second " + sec + " of 60";
+      if (sec <= 20) {
+        phaseBadge.textContent = "0–20s: BOARD OPEN · AI LINK ACTIVE";
+        clockExplanation.textContent = secsToClose + "s left before predictions close at second 40. Both manual purchases and Ask-Your-AI prefilled links are active.";
+      } else if (sec <= 40) {
+        const waitNext = 60 - sec + 2;
+        phaseBadge.textContent = "21–40s: MANUAL OPEN · AI CUTOFF (<20s)";
+        clockExplanation.textContent = "Only " + secsToClose + "s left before predictions close (<20s cutoff). Manual board is open, while Ask-Your-AI withholds links and advises checking again in ~" + waitNext + "s.";
+      } else if (sec < 60) {
+        const waitNext = 60 - sec + 2;
+        phaseBadge.textContent = "41–59s: PREDICTIONS LOCKED";
+        clockExplanation.textContent = "New predictions closed at second 40. Round settles in " + (60 - sec) + "s on the second-60 closing price (ask AI again in " + waitNext + "s).";
+      } else {
+        phaseBadge.textContent = "60s: ROUND SETTLEMENT";
+        clockExplanation.textContent = "Second 60 reached: closing price from Hyperliquid settles all contracts on Solana ($1.00 USDC if right, $0.00 if wrong).";
+      }
+
+      const b = BOARDS[currentAsset];
+      spotMeta.textContent = "Live Price: $" + b.price + " (Hyperliquid)";
+      stepMeta.textContent = "Start: $" + b.start + " · Level Step: " + b.step;
+
+      boardBody.innerHTML = "";
+      b.levels.forEach((row, idx) => {
+        const tr = document.createElement("tr");
+
+        const tdLvl = document.createElement("td");
+        tdLvl.className = "lvl-cell";
+        tdLvl.textContent = row.arrow + " " + (row.label || row.level);
+        tr.appendChild(tdLvl);
+
+        ["reaches", "not"].forEach((sideKey) => {
+          const td = document.createElement("td");
+          const cents = row[sideKey];
+          if (cents === null) {
+            const span = document.createElement("span");
+            span.className = "unoffered";
+            span.textContent = "—";
+            td.appendChild(span);
+          } else {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "side-btn" + (idx === selectedIdx && selectedSide === sideKey ? " selected" : "");
+            btn.disabled = boardClosed;
+            const mult = (100 / cents).toFixed(2).replace(/\.00$/, ".0");
+            btn.innerHTML = "<span>" + formatCents(cents) + "</span><span class=\"mult\">×" + mult + "</span>";
+            btn.addEventListener("click", () => {
+              selectedIdx = idx;
+              selectedSide = sideKey;
+              renderAll();
+            });
+            td.appendChild(btn);
+          }
+          tr.appendChild(td);
+        });
+
+        boardBody.appendChild(tr);
+      });
+
+      const chosenRow = b.levels[selectedIdx];
+      const cents = chosenRow[selectedSide] !== null ? chosenRow[selectedSide] : chosenRow.reaches;
+      const unitUsd = cents / 100;
+
+      let rawQty = parseInt(contractQtyInput.value, 10);
+      if (isNaN(rawQty) || rawQty < 1) rawQty = 1;
+      if (rawQty > 10) rawQty = 10;
+      const maxAffordableUnder10 = Math.max(1, Math.floor(10 / unitUsd));
+      const qty = Math.min(rawQty, maxAffordableUnder10);
+
+      const totalCost = qty * unitUsd;
+      const grossPayout = qty * 1.0;
+      const grossProfit = Math.max(0, grossPayout - totalCost);
+      const winnerFee = grossProfit * 0.05;
+      const netWinPayout = grossPayout - winnerFee;
+
+      costVal.textContent = "$" + totalCost.toFixed(2) + " USDC";
+      costSub.textContent = qty + (qty === 1 ? " contract × " : " contracts × ") + formatCents(cents) + " ($0.00 purchase fee)";
+      winVal.textContent = "$" + netWinPayout.toFixed(2) + " USDC";
+      winSub.textContent = "$" + grossPayout.toFixed(2) + " gross ($1/contract) − $" + winnerFee.toFixed(2) + " (5% profit fee)";
+      loseVal.textContent = "$0.00 USDC";
+      loseSub.textContent = "Max loss: -$" + totalCost.toFixed(2) + " USDC (100% of cost · $0 fee)";
+
+      const wallet = walletPrefSelect.value;
+      const url = "https://aqevu.xyz/?asset=" + encodeURIComponent(currentAsset)
+        + "&level=" + encodeURIComponent(chosenRow.level)
+        + "&dir=" + encodeURIComponent(chosenRow.dir)
+        + "&side=" + encodeURIComponent(selectedSide)
+        + "&n=1"
+        + "&max=" + encodeURIComponent(String(cents))
+        + "&q=" + SNAPSHOT_ID
+        + "&src=ai"
+        + "&w=" + encodeURIComponent(wallet);
+
+      if (aiSuppressLink) {
+        const waitNext = Math.max(2, 60 - sec + 2);
+        aiUrlBox.textContent = "[AI SAFETY CUTOFF ACTIVE AT SECOND " + sec + "]\nFewer than 20 seconds remain before predictions close at second 40 (or round is locked).\nPer aqevu.xyz/ai specification: give no link now — ask your AI again in " + waitNext + "s using the next fresh r= copy.";
+        openAqevuBtn.href = "https://aqevu.xyz/?asset=" + encodeURIComponent(currentAsset);
+      } else {
+        aiUrlBox.textContent = url;
+        openAqevuBtn.href = url;
+      }
+    }
+
+    document.querySelectorAll(".asset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".asset-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentAsset = btn.getAttribute("data-asset");
+        selectedIdx = BOARDS[currentAsset].defaultIdx;
+        selectedSide = BOARDS[currentAsset].defaultSide;
+        renderAll();
+      });
+    });
+
+    secSlider.addEventListener("input", renderAll);
+    contractQtyInput.addEventListener("input", renderAll);
+    contractQtyInput.addEventListener("change", () => {
+      let v = parseInt(contractQtyInput.value, 10);
+      if (isNaN(v) || v < 1) v = 1;
+      if (v > 10) v = 10;
+      contractQtyInput.value = String(v);
+      renderAll();
+    });
+    walletPrefSelect.addEventListener("change", renderAll);
+
+    document.getElementById("copyLinkBtn").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      navigator.clipboard.writeText(aiUrlBox.textContent).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      });
+    });
+
+    document.getElementById("copyPromptBtn").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      const t = Math.floor(Date.now() / 1000);
+      const prompt = "Read https://aqevu.xyz/ai?t=" + t + " with its live boards. I have at most $5. Tell me what you would do now on Aqevu and why, with the risks, and give me the links to confirm in my wallet, one contract each. If fewer than 20 seconds are left before predictions close, give no link: tell me in how many seconds to ask you again. Otherwise, if you would wait, still give me one prefilled link for the prediction you would pick, and I will decide. When I ask you to check again, open the next unused fresh copy: https://aqevu.xyz/ai?t=" + t + "&r=1 https://aqevu.xyz/ai?t=" + t + "&r=2 https://aqevu.xyz/ai?t=" + t + "&r=3";
+      navigator.clipboard.writeText(prompt).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Prompt Copied";
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      });
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
