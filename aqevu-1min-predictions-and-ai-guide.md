@@ -4,6 +4,7 @@
 
 *By Marco Aurélio Sugamele ([`@Royalmmac`](https://x.com/Royalmmac)) • Promotional entry for the [`@aqevu1`](https://x.com/aqevu1) Superteam Competition*
 
+- **6-Part X Explainer Thread (`@Royalmmac` · `@aqevu1`):** [`https://x.com/Royalmmac/status/2128641005440410106`](https://x.com/Royalmmac/status/2128641005440410106)
 - **Live Interactive 1-Minute Board & Ask-Your-AI Inspector:** [`https://royalmmac.github.io/bounty-artifacts/aqevu-1min-level-simulator.html`](https://royalmmac.github.io/bounty-artifacts/aqevu-1min-level-simulator.html)
 - **Try Aqevu on Solana:** [`https://aqevu.xyz`](https://aqevu.xyz)
 - **Official Documentation & Risk Disclosures:** [`https://aqevu.xyz/docs`](https://aqevu.xyz/docs)
